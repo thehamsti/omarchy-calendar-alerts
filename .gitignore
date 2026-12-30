@@ -1,0 +1,12 @@
+build/
+*.png
+*.corrupt
+*.env
+.env*
+google-oauth.json
+client_secret_*.json
+config.json
+state.json
+accounts-cache.json
+*.key
+*.pem

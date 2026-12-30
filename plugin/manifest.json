@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "id": "hamsti.calendar-alerts",
+  "name": "Calendar Alerts",
+  "version": "2026.12.30",
+  "author": "hamsti",
+  "description": "Upcoming calendar alerts with account-aware meeting links",
+  "kinds": [
+    "service",
+    "bar-widget"
+  ],
+  "keepLoaded": true,
+  "entryPoints": {
+    "service": "Service.qml",
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Calendar Alerts",
+    "description": "Upcoming calendar alerts with account-aware meeting links",
+    "category": "Productivity",
+    "aliases": [
+      "calendar",
+      "meetings",
+      "alerts",
+      "schedule"
+    ],
+    "allowMultiple": false,
+    "defaultSection": "centerEnd",
+    "defaults": {
+      "showTitle": "On",
+      "maxTitleChars": 20,
+      "imminentMinutes": 10,
+      "hideWhenEmpty": "Off",
+      "syncIntervalSec": 300
+    },
+    "schema": [
+      {
+        "key": "showTitle",
+        "type": "enum",
+        "label": "Show title on bar",
+        "options": [
+          "On",
+          "Off"
+        ],
+        "defaultValue": "On",
+        "description": "Show the next event countdown and truncated title in the bar."
+      },
+      {
+        "key": "maxTitleChars",
+        "type": "integer",
+        "label": "Max title length",
+        "min": 8,
+        "max": 40,
+        "step": 1,
+        "defaultValue": 20,
+        "description": "Maximum number of characters shown for the event title in the bar."
+      },
+      {
+        "key": "imminentMinutes",
+        "type": "integer",
+        "label": "Imminent alert window (minutes)",
+        "min": 1,
+        "max": 30,
+        "step": 1,
+        "defaultValue": 10,
+        "description": "Highlight and spotlight events starting within this many minutes."
+      },
+      {
+        "key": "hideWhenEmpty",
+        "type": "enum",
+        "label": "Hide when empty",
+        "options": [
+          "Off",
+          "On"
+        ],
+        "defaultValue": "Off",
+        "description": "Hide the bar widget when there are no active or upcoming events."
+      },
+      {
+        "key": "syncIntervalSec",
+        "type": "integer",
+        "label": "Sync interval (seconds)",
+        "min": 60,
+        "max": 1800,
+        "step": 15,
+        "defaultValue": 300,
+        "description": "How often to run calendar sync and alert checks in the background."
+      }
+    ]
+  }
+}
